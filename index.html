@@ -142,8 +142,9 @@
       }
       .brand-text b {
         font-weight: 700;
-        font-size: 15px;
+        font-size: 15px; /* Startwert; das Skript passt die Größe an die Breite der Unterzeile an */
         letter-spacing: 0.03em;
+        white-space: nowrap;
       }
       .brand-text span {
         font-weight: 400;
@@ -536,6 +537,26 @@
         // Datum der letzten Änderung (Server-Header „Last-Modified“ bzw. Änderungsdatum der Datei)
         const lm = Date.parse(document.lastModified) || Date.now();
         document.getElementById('lastModified').textContent = new Date(lm).toLocaleDateString('de-DE');
+
+        // Titel „AUTOMATION, ROBOTICS & CONTROL“ exakt so breit wie die Unterzeile (bei Umbruch: deren längste Zeile)
+        const brandTitle = document.querySelector('.brand-text b');
+        const brandSub = document.querySelector('.brand-text span');
+        const inkWidth = (el) => {
+          const r = document.createRange();
+          r.selectNodeContents(el);
+          const w = Math.max(...[...r.getClientRects()].map((x) => x.width));
+          return w - (parseFloat(getComputedStyle(el).letterSpacing) || 0); // ohne Zeichenabstand nach dem letzten Buchstaben
+        };
+        const fitBrand = () => {
+          brandTitle.style.fontSize = '';
+          for (let i = 0; i < 3; i++) {
+            const fs = parseFloat(getComputedStyle(brandTitle).fontSize);
+            brandTitle.style.fontSize = ((fs * inkWidth(brandSub)) / inkWidth(brandTitle)).toFixed(3) + 'px';
+          }
+        };
+        fitBrand();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBrand);
+        window.addEventListener('resize', fitBrand);
 
         // Online (GitHub Pages): Mobile FR3 Duo nur als öffentliche Demo-Fassung (Repository ARC-FR3DuoDemo);
         // Simulation & Steuerung gibt es nur im Labornetz. Lokal (Webserver/Datei) bleiben die Links auf MobileFR3DuoSim.
