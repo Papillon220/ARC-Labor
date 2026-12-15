@@ -35,6 +35,8 @@
         --accent-text: #1c5cab;
         --arc-line: #142f7c; /* ARC-Logo Variante 01 (hell) */
         --arc-blue: #1d9de2;
+        --demo: #1a8a4a; /* Demo-Schaltflächen (grün) */
+        --demo-ink: #ffffff;
         --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
       }
       :root[data-theme='dark'] {
@@ -51,6 +53,8 @@
         --accent-text: #a5f3ef;
         --arc-line: #ffffff; /* ARC-Logo Variante 03 (dunkel) */
         --arc-blue: #2cb2ea;
+        --demo: #3cbf6e;
+        --demo-ink: #05260f;
         --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
       }
       @media (prefers-color-scheme: dark) {
@@ -68,6 +72,8 @@
           --accent-text: #a5f3ef;
           --arc-line: #ffffff;
           --arc-blue: #2cb2ea;
+          --demo: #3cbf6e;
+          --demo-ink: #05260f;
           --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
         }
       }
@@ -306,6 +312,20 @@
       .btn.primary:hover {
         filter: brightness(1.06);
       }
+      /* Demos hervorgehoben (grün) */
+      .btn.demo {
+        background: var(--demo);
+        border-color: var(--demo);
+        color: var(--demo-ink);
+      }
+      .btn.demo small {
+        color: inherit;
+        opacity: 0.88;
+      }
+      .btn.demo:hover {
+        border-color: var(--demo);
+        filter: brightness(1.07);
+      }
       /* online nicht verfügbar (Mobile FR3 Duo: Simulation & Steuerung nur im Labornetz) */
       .btn.off,
       .btn.off:hover {
@@ -464,8 +484,8 @@
               <li>Co-Simulation Simulink</li>
             </ul>
             <div class="actions">
-              <a class="btn primary" href="../BraccioRobotSim/index.html">Simulation &amp; Steuerung<small>Alle Reiter des Simulators</small></a>
-              <a class="btn" href="../BraccioRobotSim/index.html?demo">▶ Demo<small>Förderband-Sortierung mit Greiferkamera</small></a>
+              <a class="btn" href="../BraccioRobotSim/index.html">Simulation &amp; Steuerung<small>Alle Reiter des Simulators</small></a>
+              <a class="btn demo" href="../BraccioRobotSim/index.html?demo">▶ Demo<small>Förderband-Sortierung mit Greiferkamera</small></a>
             </div>
           </div>
         </article>
@@ -489,8 +509,8 @@
               <li>Web Bluetooth</li>
             </ul>
             <div class="actions">
-              <a class="btn primary" href="../MobileRobotSim/index.html">Simulation &amp; Steuerung<small>Simulation und ROBKIT1 Control</small></a>
-              <a class="btn" href="../MobileRobotSim/index.html?demo">▶ Demo<small>Rundfahrt Bürogebäude mit Lidar-SLAM</small></a>
+              <a class="btn" href="../MobileRobotSim/index.html">Simulation &amp; Steuerung<small>Simulation und ROBKIT1 Control</small></a>
+              <a class="btn demo" href="../MobileRobotSim/index.html?demo">▶ Demo<small>Rundfahrt Bürogebäude mit Lidar-SLAM</small></a>
             </div>
           </div>
         </article>
@@ -514,8 +534,8 @@
               <li>Physical AI</li>
             </ul>
             <div class="actions">
-              <a class="btn primary" id="fr3Sim" href="../MobileFR3DuoSim/index.html">Simulation &amp; Steuerung<small>Simulation, Zwilling und FR3 Control</small></a>
-              <a class="btn" id="fr3Demo" href="../MobileFR3DuoSim/index.html?demo=sort">▶ Demo<small>Würfel sortieren, Kisten ins Regal</small></a>
+              <a class="btn" id="fr3Sim" href="../MobileFR3DuoSim/index.html">Simulation &amp; Steuerung<small>Simulation, Zwilling und FR3 Control</small></a>
+              <a class="btn demo" id="fr3Demo" href="../MobileFR3DuoSim/index.html?demo=sort">▶ Demo<small>Würfel sortieren, Kisten ins Regal</small></a>
             </div>
           </div>
         </article>
