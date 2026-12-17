@@ -30,7 +30,7 @@ erst nach einem Mausklick: Die Demo läuft daher zunächst im Fenster, der erste
 index.html      Übersichtsseite (HTML, CSS und etwas JavaScript für Hell/Dunkel in einer Datei)
 img/            Bilder der Versuche: braccio.jpg (Standbild der Simulation, Ansicht von vorne), robkit1.jpg (Foto aus MobileRobotSim, freigestellt auf hellem Verlauf),
                 fr3duo.jpg (Bild der Simulation mit den CAD-Modellen, abgedunkelte Umgebung für höheren Kontrast)
-                dhbw_logo.png / dhbw_logo_dark.png (Logo DHBW Stuttgart für helles / dunkles Farbschema, Grau zu Hell umgefärbt)
+                dhbw_primaerlogo.png / dhbw_primaerlogo_weiss.png (DHBW-Primärlogo, Corporate Design 2026, für helles / dunkles Farbschema)
 ARC_Logos.jpeg  Vorlage der ARC-Logos (nur lokal, nicht im Repository); in index.html als SVG nachgebaut: Variante 01 im hellen, Variante 03 im dunklen Farbschema (Schriftzug ARC als Pfad nachgezeichnet, R mit offener Rundung)
 serve.py        lokaler Webserver (Wurzel = WebApps, Cache-Control: no-store)
 start.bat       Start unter Windows
