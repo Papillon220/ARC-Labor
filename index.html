@@ -220,7 +220,16 @@
         border-bottom: 1px solid var(--border);
         overflow: hidden;
       }
+      .fig-link {
+        display: block;
+        height: 100%;
+      }
+      .fig-link:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: -2px;
+      }
       .card figure img {
+        transition: transform 0.25s;
         display: block;
         width: 100%;
         height: 100%;
@@ -402,7 +411,16 @@
           padding: 28px 16px 40px;
         }
       }
+      .fig-link:hover img {
+        transform: scale(1.03);
+      }
       @media (prefers-reduced-motion: reduce) {
+        .card figure img {
+          transition: none;
+        }
+        .fig-link:hover img {
+          transform: none;
+        }
         .btn {
           transition: none;
         }
@@ -462,7 +480,7 @@
         <!-- Versuch 1 -->
         <article class="card">
           <figure>
-            <img src="img/braccio.jpg" alt="Simulation des Braccio-Roboterarms beim Sortieren farbiger Würfel in Behälter" width="960" height="720" />
+            <a class="fig-link" href="../BraccioRobotSim/index.html" aria-label="Braccio-Manipulator: Simulation &amp; Steuerung öffnen"><img src="img/braccio.jpg" alt="Simulation des Braccio-Roboterarms beim Sortieren farbiger Würfel in Behälter" width="960" height="720" /></a>
           </figure>
           <div class="body">
             <div class="kicker">Manipulator mit 6 Freiheitsgraden</div>
@@ -487,7 +505,7 @@
         <!-- Versuch 2 -->
         <article class="card">
           <figure>
-            <img src="img/robkit1.jpg" alt="Mobiler Roboter ROBKIT1 mit Mikrocontroller-Board, Kamera und zwei Antriebsrädern" width="720" height="540" />
+            <a class="fig-link" href="../MobileRobotSim/index.html" aria-label="ROBKIT1: Simulation &amp; Steuerung öffnen"><img src="img/robkit1.jpg" alt="Mobiler Roboter ROBKIT1 mit Mikrocontroller-Board, Kamera und zwei Antriebsrädern" width="720" height="540" /></a>
           </figure>
           <div class="body">
             <div class="kicker">Mobiler Roboter · Differentialantrieb</div>
@@ -512,7 +530,7 @@
         <!-- Versuch 3 -->
         <article class="card">
           <figure>
-            <img src="img/fr3duo.jpg" alt="Simulation des Mobile FR3 Duo: fahrbare Plattform mit Hubsäule und zwei Roboterarmen mit Greifern" width="960" height="720" />
+            <a class="fig-link" id="fr3Fig" href="../MobileFR3DuoSim/index.html" aria-label="Mobile FR3 Duo: Simulation &amp; Steuerung öffnen"><img src="img/fr3duo.jpg" alt="Simulation des Mobile FR3 Duo: fahrbare Plattform mit Hubsäule und zwei Roboterarmen mit Greifern" width="960" height="720" /></a>
           </figure>
           <div class="body">
             <div class="kicker">Referenz-Plattform für Physical AI</div>
@@ -546,7 +564,7 @@
     <script>
       (function () {
         'use strict';
-        const VERSION = 'V1.1';
+        const VERSION = 'V1.2';
         document.getElementById('version').textContent = VERSION;
         // Datum der letzten Änderung (Server-Header „Last-Modified“ bzw. Änderungsdatum der Datei)
         const lm = Date.parse(document.lastModified) || Date.now();
@@ -576,6 +594,9 @@
         // Simulation & Steuerung gibt es nur im Labornetz. Lokal (Webserver/Datei) bleiben die Links auf MobileFR3DuoSim.
         if (/\.github\.io$/.test(location.hostname) || new URLSearchParams(location.search).has('online')) {
           document.getElementById('fr3Demo').href = '../ARC-FR3DuoDemo/index.html?demo=sort';
+          const fig = document.getElementById('fr3Fig');
+          fig.href = '../ARC-FR3DuoDemo/index.html?demo=sort';
+          fig.setAttribute('aria-label', 'Mobile FR3 Duo: Demo starten');
           const sim = document.getElementById('fr3Sim');
           sim.removeAttribute('href');
           sim.setAttribute('aria-disabled', 'true');
